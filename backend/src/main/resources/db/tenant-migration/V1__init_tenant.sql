@@ -1,7 +1,10 @@
 -- Tabela de usuários de cada igreja (roda em cada schema de tenant)
-CREATE TYPE IF NOT EXISTS perfil_enum AS ENUM (
-    'ADMIN', 'PASTOR', 'TESOUREIRO', 'SECRETARIA', 'VOLUNTARIO'
-);
+-- Cria o enum somente se ainda não existir (PostgreSQL não suporta IF NOT EXISTS para TYPE)
+DO $$ BEGIN
+    CREATE TYPE perfil_enum AS ENUM ('ADMIN', 'PASTOR', 'TESOUREIRO', 'SECRETARIA', 'VOLUNTARIO');
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
 
 CREATE TABLE IF NOT EXISTS usuarios (
     id                    BIGSERIAL PRIMARY KEY,

@@ -11,4 +11,8 @@ public class TenantResponse {
     private String name;
     private String schemaName;
     private Boolean active;
+
+    // Preenchido apenas na criação — credenciais do admin inicial da igreja
+    private String adminEmail;
+    private String adminSenhaInicial;
 }

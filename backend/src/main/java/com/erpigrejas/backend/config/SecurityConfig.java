@@ -1,6 +1,6 @@
 package com.erpigrejas.backend.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,13 +18,13 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-    @Autowired
-    private JwtFilter jwtFilter;
+    private final JwtFilter jwtFilter;
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(final HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
@@ -34,12 +34,14 @@ public class SecurityConfig {
                                 // Rotas públicas sem slug
                                 new AntPathRequestMatcher("/api/health"),
                                 new AntPathRequestMatcher("/api/auth/login"),
+                                new AntPathRequestMatcher("/api/auth/register"),
                                 new AntPathRequestMatcher("/api/auth/refresh"),
                                 new AntPathRequestMatcher("/api/auth/forgot-password"),
                                 new AntPathRequestMatcher("/api/auth/reset-password"),
                                 new AntPathRequestMatcher("/api/super-admin/auth/login"),
                                 // Rotas públicas com slug (ex: /demo/api/auth/login)
                                 new AntPathRequestMatcher("/*/api/auth/login"),
+                                new AntPathRequestMatcher("/*/api/auth/register"),
                                 new AntPathRequestMatcher("/*/api/auth/refresh"),
                                 new AntPathRequestMatcher("/*/api/auth/forgot-password"),
                                 new AntPathRequestMatcher("/*/api/auth/reset-password")
@@ -58,7 +60,7 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config) throws Exception {
+            final AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 }

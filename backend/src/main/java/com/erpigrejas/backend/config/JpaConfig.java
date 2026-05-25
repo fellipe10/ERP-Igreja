@@ -1,8 +1,8 @@
 package com.erpigrejas.backend.config;
 
 import jakarta.persistence.EntityManagerFactory;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.cfg.AvailableSettings;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.orm.jpa.JpaTransactionManager;
@@ -16,30 +16,26 @@ import java.util.Properties;
 
 @Configuration
 @EnableTransactionManagement
+@RequiredArgsConstructor
 public class JpaConfig {
 
-    @Autowired
-    private DataSource dataSource;
-
-    @Autowired
-    private SchemaMultiTenantConnectionProvider multiTenantConnectionProvider;
-
-    @Autowired
-    private TenantIdentifierResolver tenantIdentifierResolver;
+    private final DataSource dataSource;
+    private final SchemaMultiTenantConnectionProvider multiTenantConnectionProvider;
+    private final TenantIdentifierResolver tenantIdentifierResolver;
 
     @Bean
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
-        LocalContainerEntityManagerFactoryBean factory = new LocalContainerEntityManagerFactoryBean();
+        final LocalContainerEntityManagerFactoryBean factory = new LocalContainerEntityManagerFactoryBean();
         factory.setDataSource(dataSource);
         factory.setPackagesToScan("com.erpigrejas.backend");
 
-        HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
+        final HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
         vendorAdapter.setGenerateDdl(false);
         vendorAdapter.setShowSql(true);
         vendorAdapter.setDatabasePlatform("org.hibernate.dialect.PostgreSQLDialect");
         factory.setJpaVendorAdapter(vendorAdapter);
 
-        Properties props = new Properties();
+        final Properties props = new Properties();
         props.setProperty("hibernate.multiTenancy", "SCHEMA");
         props.put(AvailableSettings.MULTI_TENANT_CONNECTION_PROVIDER, multiTenantConnectionProvider);
         props.put(AvailableSettings.MULTI_TENANT_IDENTIFIER_RESOLVER, tenantIdentifierResolver);
@@ -50,7 +46,7 @@ public class JpaConfig {
     }
 
     @Bean
-    public PlatformTransactionManager transactionManager(EntityManagerFactory emf) {
+    public PlatformTransactionManager transactionManager(final EntityManagerFactory emf) {
         return new JpaTransactionManager(emf);
     }
 }

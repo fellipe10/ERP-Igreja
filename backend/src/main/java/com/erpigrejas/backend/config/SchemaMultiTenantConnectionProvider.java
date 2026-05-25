@@ -1,7 +1,7 @@
 package com.erpigrejas.backend.config;
 
+import lombok.RequiredArgsConstructor;
 import org.hibernate.engine.jdbc.connections.spi.MultiTenantConnectionProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
@@ -10,14 +10,14 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 @Component
+@RequiredArgsConstructor
 public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectionProvider<String> {
 
-    @Autowired
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
-    private void applySearchPath(Connection connection) throws SQLException {
-        String schema = TenantContext.getTenant();
-        String searchPath = (schema != null && !schema.isBlank() && !"public".equals(schema))
+    private void applySearchPath(final Connection connection) throws SQLException {
+        final String schema = TenantContext.getTenant();
+        final String searchPath = (schema != null && !schema.isBlank() && !"public".equals(schema))
                 ? schema + ", public" : "public";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute("SET search_path TO " + searchPath);
@@ -26,13 +26,13 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
 
     @Override
     public Connection getAnyConnection() throws SQLException {
-        Connection connection = dataSource.getConnection();
+        final Connection connection = dataSource.getConnection();
         applySearchPath(connection);
         return connection;
     }
 
     @Override
-    public void releaseAnyConnection(Connection connection) throws SQLException {
+    public void releaseAnyConnection(final Connection connection) throws SQLException {
         try (Statement stmt = connection.createStatement()) {
             stmt.execute("SET search_path TO public");
         }
@@ -40,9 +40,9 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
     }
 
     @Override
-    public Connection getConnection(String schema) throws SQLException {
-        Connection connection = dataSource.getConnection();
-        String searchPath = (schema != null && !schema.isBlank() && !"public".equals(schema))
+    public Connection getConnection(final String schema) throws SQLException {
+        final Connection connection = dataSource.getConnection();
+        final String searchPath = (schema != null && !schema.isBlank() && !"public".equals(schema))
                             ? schema + ", public" : "public";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute("SET search_path TO " + searchPath);
@@ -51,7 +51,7 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
     }
 
     @Override
-    public void releaseConnection(String schema, Connection connection) throws SQLException {
+    public void releaseConnection(final String schema, final Connection connection) throws SQLException {
         try (Statement stmt = connection.createStatement()) {
             stmt.execute("SET search_path TO public");
         }
@@ -64,12 +64,12 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
     }
 
     @Override
-    public boolean isUnwrappableAs(Class<?> unwrapType) {
+    public boolean isUnwrappableAs(final Class<?> unwrapType) {
         return false;
     }
 
     @Override
-    public <T> T unwrap(Class<T> unwrapType) {
+    public <T> T unwrap(final Class<T> unwrapType) {
         return null;
     }
 }

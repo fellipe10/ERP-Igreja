@@ -7,11 +7,14 @@ export function getTenantId(): string {
     const hostname = window.location.hostname;
     const parts = hostname.split('.');
 
-    if (hostname === 'localhost' || parts.length < 2) {
-        return 'demo';
+    // Lê o subdomínio — funciona tanto em produção (batista.erpigrejas.com)
+    // quanto no desenvolvimento local (batista.localhost)
+    if (parts.length >= 2 && parts[0] !== 'www') {
+        return parts[0];
     }
 
-    return parts[0];
+    // Fallback caso acesse direto pelo localhost sem subdomínio
+    return 'demo';
 }
 
 // ── Instância axios ────────────────────────────────────────────────────────

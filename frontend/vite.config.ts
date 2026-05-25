@@ -12,6 +12,7 @@ export default defineConfig({
   },
 
   server: {
+    host: true,       // aceita conexões em qualquer hostname (*.localhost)
     port: 5173,
     proxy: {
       '/api': {

@@ -1,34 +1,36 @@
 package com.erpigrejas.backend.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.datasource.DelegatingDataSource;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+@Slf4j
 public class TenantAwareDataSource extends DelegatingDataSource {
-    
-    public TenantAwareDataSource(DataSource targetDataSource) {
+
+    public TenantAwareDataSource(final DataSource targetDataSource) {
         super(targetDataSource);
     }
-    
+
     @Override
     public Connection getConnection() throws SQLException {
-        Connection connection = super.getConnection();
+        final Connection connection = super.getConnection();
         applyTenantSchema(connection);
         return connection;
     }
 
     @Override
-    public Connection getConnection(String username, String password) throws SQLException {
-        Connection connection = super.getConnection(username, password);
+    public Connection getConnection(final String username, final String password) throws SQLException {
+        final Connection connection = super.getConnection(username, password);
         applyTenantSchema(connection);
         return connection;
     }
 
     // Impede que frameworks (Hibernate, Hikari) façam unwrap e bypassem este wrapper
     @Override
-    public <T> T unwrap(Class<T> iface) throws java.sql.SQLException {
+    public <T> T unwrap(final Class<T> iface) throws java.sql.SQLException {
         if (iface.isAssignableFrom(getClass())) {
             return iface.cast(this);
         }
@@ -37,16 +39,16 @@ public class TenantAwareDataSource extends DelegatingDataSource {
     }
 
     @Override
-    public boolean isWrapperFor(Class<?> iface) throws java.sql.SQLException {
+    public boolean isWrapperFor(final Class<?> iface) throws java.sql.SQLException {
         return iface.isAssignableFrom(getClass());
     }
 
-    private void applyTenantSchema(Connection connection) throws SQLException {
-        String schema = TenantContext.getTenant();
-        String searchPath = (schema != null && !schema.isBlank())
+    private void applyTenantSchema(final Connection connection) throws SQLException {
+        final String schema = TenantContext.getTenant();
+        final String searchPath = (schema != null && !schema.isBlank())
                             ? schema + ", public" : "public";
-        System.err.println("[TenantAwareDataSource] thread=" + Thread.currentThread().getName()
-                + " | tenant=" + schema + " | searchPath=" + searchPath);
+        log.debug("[TenantAwareDataSource] thread={} | tenant={} | searchPath={}",
+                Thread.currentThread().getName(), schema, searchPath);
         try (java.sql.Statement stmt = connection.createStatement()) {
             stmt.execute("SET search_path TO " + searchPath);
         }

@@ -1,4 +1,4 @@
-import { useState, FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import styles from './AuthPage.module.css';
@@ -9,7 +9,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [erro, setErro] = useState('');
+  const [erro, setErro]   = useState('');
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -45,7 +45,7 @@ export default function LoginPage() {
               autoComplete="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={e => setEmail(e.target.value)}
               placeholder="seu@email.com"
             />
           </div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
               autoComplete="current-password"
               required
               value={senha}
-              onChange={(e) => setSenha(e.target.value)}
+              onChange={e => setSenha(e.target.value)}
               placeholder="••••••••"
             />
           </div>
@@ -74,7 +74,14 @@ export default function LoginPage() {
             {isLoading ? 'Entrando…' : 'Entrar'}
           </button>
         </form>
+
+        <p style={{ marginTop: 20, textAlign: 'center', fontSize: 14, color: '#6b7280' }}>
+          Ainda não tem conta?{' '}
+          <Link to="/cadastro" style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}>
+            Cadastrar-me
+          </Link>
+        </p>
       </div>
     </div>
-  );
+);
 }

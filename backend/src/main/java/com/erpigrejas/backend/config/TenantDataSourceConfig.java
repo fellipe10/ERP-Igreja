@@ -10,7 +10,7 @@ import javax.sql.DataSource;
 
 @Configuration
 public class TenantDataSourceConfig {
-    
+
     @Bean
     @Primary
     public DataSource dataSource(final DataSourceProperties properties) {

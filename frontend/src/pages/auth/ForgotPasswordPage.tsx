@@ -1,4 +1,4 @@
-import { useState, FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import api from '@/commom/api/axiosConfig';
 import styles from './AuthPage.module.css';
@@ -86,5 +86,5 @@ export default function ForgotPasswordPage() {
         </Link>
       </div>
     </div>
-  );
+);
 }

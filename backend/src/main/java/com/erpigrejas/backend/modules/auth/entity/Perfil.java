@@ -5,5 +5,6 @@ public enum Perfil {
     PASTOR,
     TESOUREIRO,
     SECRETARIA,
-    VOLUNTARIO
+    VOLUNTARIO,
+    MEMBRO
 }

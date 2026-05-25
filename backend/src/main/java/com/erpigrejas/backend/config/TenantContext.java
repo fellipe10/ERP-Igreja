@@ -1,18 +1,22 @@
 package com.erpigrejas.backend.config;
 
 public class TenantContext {
-    
-    private static final ThreadLocal<String> currentTenant = new ThreadLocal<>();
-    
-    public static void setTenant(String tenant) {
-        currentTenant.set(tenant);
+
+    private static final ThreadLocal<String> CURRENT_TENANT = new ThreadLocal<>();
+
+    private TenantContext() {
+        // utility class
     }
-    
+
+    public static void setTenant(final String tenant) {
+        CURRENT_TENANT.set(tenant);
+    }
+
     public static String getTenant() {
-        return currentTenant.get();
+        return CURRENT_TENANT.get();
     }
-    
+
     public static void clear() {
-        currentTenant.remove();
+        CURRENT_TENANT.remove();
     }
 }
