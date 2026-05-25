@@ -10,5 +10,8 @@
         <module name="com.erpigrejas.backend.main" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="backend" target="17" />
+    </bytecodeTargetLevel>
   </component>
 </project>
